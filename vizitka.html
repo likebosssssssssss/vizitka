@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Владимир Грищенко</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #a78bfa;
+      --accent2: #ec4899;
+      --accent3: #38bdf8;
+      --bg: #0a0a0a;
+      --card: #111111;
+      --border: rgba(167, 139, 250, 0.15);
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated background */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .bg-orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #a78bfa, transparent 70%);
+      top: -150px; left: -150px;
+      animation-delay: 0s;
+    }
+    .bg-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #ec4899, transparent 70%);
+      bottom: -120px; right: -120px;
+      animation-delay: -4s;
+    }
+    .bg-orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -8s;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 20px) scale(1.1); }
+    }
+
+    /* Aurora */
+    .aurora {
+      position: fixed;
+      bottom: -60px;
+      left: -10%;
+      width: 120%;
+      height: 200px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(167,139,250,0.07) 20%,
+        rgba(56,189,248,0.09) 45%,
+        rgba(236,72,153,0.06) 70%,
+        transparent 100%
+      );
+      filter: blur(40px);
+      animation: auroraShift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes auroraShift {
+      0%   { transform: translateX(-8%) scaleY(1);   opacity: 0.7; }
+      50%  { transform: translateX(4%)  scaleY(1.3); opacity: 1;   }
+      100% { transform: translateX(8%)  scaleY(0.8); opacity: 0.6; }
+    }
+
+    /* Light beams */
+    .beam {
+      position: fixed;
+      top: -10%;
+      width: 1px;
+      height: 130%;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.04) 40%, transparent);
+      pointer-events: none;
+      animation: beamDrift ease-in-out infinite alternate;
+    }
+    .beam-1 { left: 22%; animation-duration: 22s; animation-delay: 0s;   transform: rotate(-8deg); }
+    .beam-2 { left: 55%; animation-duration: 28s; animation-delay: -10s; transform: rotate(5deg);  opacity: 0.6; }
+    .beam-3 { left: 78%; animation-duration: 19s; animation-delay: -5s;  transform: rotate(-3deg); opacity: 0.5; }
+    @keyframes beamDrift {
+      0%   { transform: translateX(-20px) rotate(-8deg); opacity: 0.3; }
+      100% { transform: translateX(20px)  rotate(-8deg); opacity: 0.7; }
+    }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.05; transform: scale(1); }
+      50%       { opacity: 0.5;  transform: scale(1.4); }
+    }
+
+    /* Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-20px) translateX(var(--drift)); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px 48px 48px;
+      max-width: 420px;
+      width: 90vw;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(167, 139, 250, 0.08), 0 32px 64px rgba(0,0,0,0.6);
+      animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Glowing border on hover */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.4s ease;
+    }
+    .card:hover::before { opacity: 0.5; }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+    .avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e1e2e, #2d1b69);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      z-index: 1;
+      border: 2px solid rgba(167,139,250,0.3);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 5%;
+      border-radius: 50%;
+      display: block;
+    }
+    .avatar .avatar-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .avatar svg {
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)) drop-shadow(0 0 20px rgba(167,139,250,0.5));
+    }
+    .card:hover .avatar { transform: scale(1.05); }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent2), var(--accent3), var(--accent));
+      animation: spin 4s linear infinite;
+      z-index: 0;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--card);
+      border-radius: 50%;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Name */
+    .name {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e2d9f3, var(--accent), #f9a8d4, var(--accent3));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 5s ease infinite;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 24px rgba(167,139,250,0.4));
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Specialization */
+    .spec {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      position: relative;
+      display: inline-block;
+    }
+    .spec::before, .spec::after {
+      content: '✦';
+      color: var(--accent);
+      opacity: 0.6;
+      font-size: 0.65rem;
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+
+    /* Divider */
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 32px;
+      border-radius: 2px;
+    }
+
+    /* Socials */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .social-link {
+      display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .social-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .social-link.telegram::before {
+      background: linear-gradient(135deg, #2ca5e0, #1a8fc1);
+    }
+    .social-link svg {
+      position: relative; z-index: 1;
+      transition: transform 0.25s, color 0.25s;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px) scale(1.1);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .social-link:hover::before { opacity: 1; }
+    .social-link:hover svg { transform: scale(1.1); }
+
+    /* Tooltip */
+    .social-link .tip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .social-link:hover .tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* CTA Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(167,139,250,0.3);
+      letter-spacing: 0.01em;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 48px rgba(167,139,250,0.45); }
+    .btn:hover::before { opacity: 1; }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn span { position: relative; z-index: 1; }
+    .btn svg { position: relative; z-index: 1; flex-shrink: 0; }
+
+    /* Ripple */
+    .btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Pulse dots */
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.04em;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 0 8px #4ade80;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <div class="aurora"></div>
+  <div class="beam beam-1"></div>
+  <div class="beam beam-2"></div>
+  <div class="beam beam-3"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">
+        <img src="photo.webp" alt="Владимир Грищенко"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="avatar-fallback">
+          <svg width="58" height="52" viewBox="0 0 58 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="8" width="16" height="36" rx="4" fill="white" opacity="0.95"/>
+            <circle cx="9" cy="15" r="2.2" fill="#c4b5fd"/>
+            <circle cx="9" cy="22" r="2.2" fill="#c4b5fd"/>
+            <circle cx="9" cy="29" r="2.2" fill="#c4b5fd"/>
+            <circle cx="9" cy="36" r="2.2" fill="#c4b5fd"/>
+            <g stroke="white" stroke-width="1.2" opacity="0.9">
+              <line x1="17" y1="10" x2="20" y2="14"/><line x1="20" y1="14" x2="23" y2="10"/>
+              <line x1="23" y1="10" x2="26" y2="14"/><line x1="26" y1="14" x2="29" y2="10"/>
+              <line x1="29" y1="10" x2="32" y2="14"/><line x1="32" y1="14" x2="35" y2="10"/>
+              <line x1="35" y1="10" x2="38" y2="14"/><line x1="38" y1="14" x2="41" y2="10"/>
+              <line x1="17" y1="42" x2="20" y2="38"/><line x1="20" y1="38" x2="23" y2="42"/>
+              <line x1="23" y1="42" x2="26" y2="38"/><line x1="26" y1="38" x2="29" y2="42"/>
+              <line x1="29" y1="42" x2="32" y2="38"/><line x1="32" y1="38" x2="35" y2="42"/>
+              <line x1="35" y1="42" x2="38" y2="38"/><line x1="38" y1="38" x2="41" y2="42"/>
+            </g>
+            <line x1="17" y1="10" x2="17" y2="42" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <line x1="23" y1="10" x2="23" y2="42" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <line x1="29" y1="10" x2="29" y2="42" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <line x1="35" y1="10" x2="35" y2="42" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <line x1="41" y1="10" x2="41" y2="42" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <rect x="41" y="8" width="16" height="36" rx="4" fill="white" opacity="0.95"/>
+            <rect x="43.5" y="13" width="4" height="10" rx="1" fill="#e0d7ff" opacity="0.6"/>
+            <rect x="49.5" y="13" width="4" height="10" rx="1" fill="#e0d7ff" opacity="0.6"/>
+            <rect x="43.5" y="25" width="4" height="10" rx="1" fill="#e0d7ff" opacity="0.6"/>
+            <rect x="49.5" y="25" width="4" height="10" rx="1" fill="#e0d7ff" opacity="0.6"/>
+            <rect x="46" y="13" width="3" height="6" rx="0.8" fill="#4c1d95" opacity="0.7"/>
+            <rect x="46" y="25" width="3" height="6" rx="0.8" fill="#4c1d95" opacity="0.7"/>
+            <path d="M3 8 Q9 2 17 6" stroke="white" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+            <path d="M3 44 Q9 50 17 46" stroke="white" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="name">Владимир Грищенко</h1>
+    <p class="spec">Дуэт «КАРАБАС-БАЯН»</p>
+
+    <div class="divider"></div>
+
+    <div class="socials">
+      <a class="social-link telegram" href="https://t.me/vladimir_grishchenko" target="_blank" rel="noopener">
+        <span class="tip">Telegram</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M21.8 2.3L1.4 10.1c-1.3.5-1.3 1.3-.2 1.6l5.1 1.6 1.9 5.8c.3.7.2.9.9.9.6 0 .9-.3 1.2-.6l2.9-2.8 5.9 4.4c1.1.6 1.9.3 2.1-.9l3-14.7c.4-1.5-.6-2.2-1.4-1.1z" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+
+    <a class="btn" href="https://t.me/vladimir_grishchenko" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M21.8 2.3L1.4 10.1c-1.3.5-1.3 1.3-.2 1.6l5.1 1.6 1.9 5.8c.3.7.2.9.9.9.6 0 .9-.3 1.2-.6l2.9-2.8 5.9 4.4c1.1.6 1.9.3 2.1-.9l3-14.7c.4-1.5-.6-2.2-1.4-1.1z" fill="currentColor"/>
+      </svg>
+      <span>Написать мне</span>
+    </a>
+
+    <div class="status">
+      <div class="pulse-dot"></div>
+      Открыт для сотрудничества
+    </div>
+
+  </div>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 55; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 1.8 + 0.6;
+      s.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        width: ${size}px;
+        height: ${size}px;
+        animation-duration: ${Math.random() * 5 + 3}s;
+        animation-delay: ${Math.random() * -8}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // Particles
+    const container = document.getElementById('particles');
+    const count = 30;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const hue = [260, 320, 200][Math.floor(Math.random() * 3)];
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${Math.random() * 3 + 1}px;
+        height: ${Math.random() * 3 + 1}px;
+        background: hsl(${hue}, 80%, 70%);
+        --drift: ${(Math.random() - 0.5) * 100}px;
+        animation-duration: ${Math.random() * 12 + 8}s;
+        animation-delay: ${Math.random() * -15}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // Ripple on button
+    document.querySelector('.btn').addEventListener('click', function(e) {
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 600);
+    });
+
+    // Mouse parallax on card
+    const card = document.querySelector('.card');
+    document.addEventListener('mousemove', e => {
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+      card.style.transform = `rotateY(${dx * 6}deg) rotateX(${-dy * 6}deg)`;
+    });
+    document.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0) rotateX(0)';
+    });
+  </script>
+</body>
+</html>
